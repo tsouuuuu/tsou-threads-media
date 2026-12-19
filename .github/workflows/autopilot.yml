@@ -4,10 +4,11 @@ on:
   schedule:
     - cron: "17 * * * *"   # 每小時：爆文補連結
     - cron: "7 4 * * *"    # 每天 12:07 台灣：轉發一篇高互動舊文
+    - cron: "43 15 * * *"  # 每天 23:43 台灣：記錄成效、備份素材到 library/
   workflow_dispatch:
     inputs:
       task:
-        description: "viral / resurface / report"
+        description: "viral / resurface / harvest / report"
         default: report
 
 permissions:
@@ -25,6 +26,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then t="${{ inputs.task }}"
           elif [ "${{ github.event.schedule }}" = "7 4 * * *" ]; then t=resurface
+          elif [ "${{ github.event.schedule }}" = "43 15 * * *" ]; then t=harvest
           else t=viral; fi
           echo "task=$t" >> "$GITHUB_OUTPUT"
       - name: Run
@@ -37,7 +39,8 @@ jobs:
           git config user.name "tsou-bot"
           git config user.email "actions@users.noreply.github.com"
           git add autopilot/state.json
+          [ -d library ] && git add library
           if ! git diff --cached --quiet; then
-            git commit -m "autopilot state $(date -u +%F)"
+            git commit -m "autopilot ${{ steps.pick.outputs.task }} $(date -u +%F)"
             git pull --rebase && git push
           fi
