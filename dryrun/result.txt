@@ -1,8 +1,5 @@
-2026-12-19T01:23:28Z
-item ok 01.png
-item ok 02.png
-item ok 03.png
-item ok 04.png
-item ok 05.png
-carousel container ok
+2026-12-19T01:46:16Z
+0000-dryrun-a: container ok (1 images)
+DRY_RUN: not publishing
+0000-dryrun-b: container ok (0 images)
 DRY_RUN: not publishing
