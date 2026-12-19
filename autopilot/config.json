@@ -1,0 +1,35 @@
+{
+  "dry_run": true,
+  "viral": {
+    "_說明": "貼文發出後 N 小時內，觀看數超過『近期中位數 × 倍數』且超過最低門檻，就判定為飄出去，自動補一則轉換留言",
+    "check_within_hours": 72,
+    "min_views": 3000,
+    "median_multiplier": 3,
+    "baseline_posts": 30,
+    "_說明_rules": "依貼文內容挑留言：貼文含任一關鍵字就用那則留言；都不符合就不留言",
+    "rules": [
+      {
+        "keywords": [
+          "澳洲",
+          "打工度假",
+          "打工",
+          "二簽",
+          "WHV",
+          "農場",
+          "工廠",
+          "Working Holiday"
+        ],
+        "reply_text": "這篇飄出去了，謝謝大家🥹 補充一下：我把澳洲各地的產季、雇主網站都整理成一張地圖，倒數工具免登入就能用👉 https://tsou.pages.dev/"
+      }
+    ]
+  },
+  "resurface": {
+    "_說明": "每天挑一篇發出超過 min_age_days、還沒被轉發過的高品質貼文，重新轉發一次",
+    "enabled": true,
+    "min_age_days": 3,
+    "max_age_days": 30,
+    "per_run": 1,
+    "rank_by": "engagement_rate",
+    "min_views": 500
+  }
+}
