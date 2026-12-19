@@ -3,7 +3,7 @@ name: Threads autopilot
 on:
   schedule:
     - cron: "17 * * * *"   # 每小時：爆文補連結
-    - cron: "7 12 * * *"   # 每天 20:07 台灣：轉發一篇高互動舊文
+    - cron: "7 4 * * *"    # 每天 12:07 台灣：轉發一篇高互動舊文
   workflow_dispatch:
     inputs:
       task:
@@ -24,7 +24,7 @@ jobs:
         id: pick
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then t="${{ inputs.task }}"
-          elif [ "${{ github.event.schedule }}" = "7 12 * * *" ]; then t=resurface
+          elif [ "${{ github.event.schedule }}" = "7 4 * * *" ]; then t=resurface
           else t=viral; fi
           echo "task=$t" >> "$GITHUB_OUTPUT"
       - name: Run
