@@ -11,6 +11,9 @@ on:
       post_date:
         description: "Queue date YYYY-MM-DD (blank = today in Taipei)"
         default: ""
+  push:
+    paths:
+      - "dryrun/request.txt"   # editing this file runs a dry run (never publishes)
 
 permissions:
   contents: write
@@ -22,18 +25,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Choose mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "dry=1" >> "$GITHUB_OUTPUT"
+            echo "date=$(head -1 dryrun/request.txt | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "dry=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
+            echo "date=${{ inputs.post_date }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "dry=0" >> "$GITHUB_OUTPUT"
+            echo "date=" >> "$GITHUB_OUTPUT"
+          fi
       - name: Publish
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '0' }}
-          POST_DATE: ${{ inputs.post_date }}
-        run: python3 scripts/post_carousel.py
-      - name: Save posted marker
+          DRY_RUN: ${{ steps.mode.outputs.dry }}
+          POST_DATE: ${{ steps.mode.outputs.date }}
         run: |
-          if [ -n "$(git status --porcelain posted)" ]; then
-            git config user.name "tsou-bot"
-            git config user.email "actions@users.noreply.github.com"
-            git add posted
-            git commit -m "Posted $(ls -t posted | head -1)"
+          set -o pipefail
+          python3 scripts/post_carousel.py 2>&1 | tee run.log
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "tsou-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            { date -u +%FT%TZ; cat run.log 2>/dev/null; } > dryrun/result.txt
+            git add dryrun/result.txt
+          fi
+          git add posted 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Workflow result $(date -u +%F)"
             git push
           fi
