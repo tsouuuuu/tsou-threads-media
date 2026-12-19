@@ -1,7 +1,7 @@
-"""Publish today's queued Threads carousel.
+"""Publish today's queued Threads posts.
 
-Reads queue/<YYYY-MM-DD in Asia/Taipei>/ (01.png..NN.png + caption.txt),
-creates a carousel through the Threads API and writes posted/<date>.json.
+Every folder queue/<YYYY-MM-DD in Asia/Taipei>* is one post: 2-20 images = carousel,
+1 image = single image, 0 images = text only (caption.txt). Writes posted/<folder>.json.
 The access token comes from the THREADS_TOKEN env var and is never printed.
 Set DRY_RUN=1 to build containers without publishing.
 """
@@ -13,7 +13,6 @@ TOKEN = os.environ["THREADS_TOKEN"].strip()
 DRY = os.environ.get("DRY_RUN") == "1"
 date = os.environ.get("POST_DATE") or (dt.datetime.utcnow() + dt.timedelta(hours=8)).strftime("%Y-%m-%d")
 root = pathlib.Path(__file__).resolve().parent.parent
-qdir, marker = root / "queue" / date, root / "posted" / f"{date}.json"
 
 def call(path, data=None):
     url = f"{API}/{path}"
@@ -36,33 +35,41 @@ def wait(cid):
         time.sleep(5)
     sys.exit(f"container {cid} not ready")
 
-if marker.exists():
-    print(f"{date}: already posted, nothing to do"); sys.exit(0)
-if not qdir.is_dir():
+folders = sorted(d for d in (root / "queue").glob(f"{date}*") if d.is_dir())
+if not folders:
     print(f"{date}: nothing queued"); sys.exit(0)
-
-imgs = sorted(p for p in qdir.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
-if not 2 <= len(imgs) <= 20:
-    sys.exit(f"{date}: need 2-20 images, found {len(imgs)}")
-caption = (qdir / "caption.txt").read_text(encoding="utf-8").strip()
 sha = os.environ.get("GITHUB_SHA", "main")
-
-children = []
-for p in imgs:
-    url = f"https://raw.githubusercontent.com/{REPO}/{sha}/queue/{date}/{urllib.parse.quote(p.name)}"
-    c = call("me/threads", {"media_type": "IMAGE", "is_carousel_item": "true", "image_url": url})
-    wait(c["id"]); children.append(c["id"]); print("item ok", p.name)
-
-car = call("me/threads", {"media_type": "CAROUSEL", "children": ",".join(children), "text": caption})
-wait(car["id"]); print("carousel container ok")
-if DRY:
-    print("DRY_RUN: not publishing"); sys.exit(0)
-
-pub = call("me/threads_publish", {"creation_id": car["id"]})
-info = call(f"{pub['id']}?fields=permalink,timestamp")
-marker.parent.mkdir(exist_ok=True)
-meta = {}
-if (qdir / "meta.json").exists():
-    meta = json.loads((qdir / "meta.json").read_text(encoding="utf-8"))
-marker.write_text(json.dumps({"date": date, "id": pub["id"], **info, **meta}, ensure_ascii=False, indent=2), encoding="utf-8")
-print("published", info.get("permalink"))
+failed = False
+for qdir in folders:
+    marker = root / "posted" / f"{qdir.name}.json"
+    if marker.exists():
+        print(f"{qdir.name}: already posted"); continue
+    imgs = sorted(p for p in qdir.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg"))
+    if len(imgs) > 20:
+        print(f"{qdir.name}: too many images ({len(imgs)})"); failed = True; continue
+    capfile = qdir / "caption.txt"
+    caption = capfile.read_text(encoding="utf-8").strip() if capfile.exists() else ""
+    urls = [f"https://raw.githubusercontent.com/{REPO}/{sha}/queue/{qdir.name}/{urllib.parse.quote(p.name)}" for p in imgs]
+    if len(imgs) == 0:
+        if not caption:
+            print(f"{qdir.name}: empty"); failed = True; continue
+        c = call("me/threads", {"media_type": "TEXT", "text": caption})
+    elif len(imgs) == 1:
+        c = call("me/threads", {"media_type": "IMAGE", "image_url": urls[0], "text": caption})
+    else:
+        children = []
+        for p, url in zip(imgs, urls):
+            ci = call("me/threads", {"media_type": "IMAGE", "is_carousel_item": "true", "image_url": url})
+            wait(ci["id"]); children.append(ci["id"]); print("item ok", p.name)
+        c = call("me/threads", {"media_type": "CAROUSEL", "children": ",".join(children), "text": caption})
+    wait(c["id"]); print(f"{qdir.name}: container ok ({len(imgs)} images)")
+    if DRY:
+        print("DRY_RUN: not publishing"); continue
+    pub = call("me/threads_publish", {"creation_id": c["id"]})
+    info = call(f"{pub['id']}?fields=permalink,timestamp")
+    meta = json.loads((qdir / "meta.json").read_text(encoding="utf-8")) if (qdir / "meta.json").exists() else {}
+    marker.parent.mkdir(exist_ok=True)
+    marker.write_text(json.dumps({"date": date, "folder": qdir.name, "id": pub["id"], **info, **meta}, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{qdir.name}: published", info.get("permalink"))
+    time.sleep(60)
+sys.exit(1 if failed else 0)
