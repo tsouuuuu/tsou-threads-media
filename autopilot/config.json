@@ -31,5 +31,12 @@
     "per_run": 1,
     "rank_by": "engagement_rate",
     "min_views": 500
+  },
+  "harvest": {
+    "_說明": "貼文發出滿 snapshot_after_days 天就記錄成效、備份素材到 library/；滿 reuse_after_days 天且表現前 20% 會列進「可以再行銷」",
+    "snapshot_after_days": 3,
+    "reuse_after_days": 10,
+    "scan_posts": 60,
+    "max_file_mb": 40
   }
 }

@@ -11,5 +11,6 @@ To stop auto-posting: Actions → Post Threads carousel → ⋯ → Disable work
 ## Threads autopilot（autopilot/）
 - 每小時：澳洲相關貼文爆了（觀看 > 近期中位數 ×3 且 ≥3000）→ 自動留指南針連結，每篇一次
 - 每天 12:07：轉發一篇 3–30 天前互動率最高、還沒轉過的貼文
+- 每天 23:43：貼文滿 3 天 → 記錄成效、備份圖片／影片到 `library/`；`library/README.md` 列出「可以再行銷」的貼文（滿 10 天、前 20%）
 - 規則與文案在 `autopilot/config.json`；`dry_run: true` 時只列出會做什麼
 - 停用：Actions → Threads autopilot → ⋯ → Disable workflow
