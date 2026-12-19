@@ -4,10 +4,11 @@ on:
   schedule:
     - cron: "17 * * * *"   # 每小時：爆文補連結
     - cron: "7 4 * * *"    # 每天 12:07 台灣：轉發一篇高互動舊文
+    - cron: "13 0 * * 0"   # 每週日 08:13 台灣：脆週報
   workflow_dispatch:
     inputs:
       task:
-        description: "viral / resurface / report"
+        description: "viral / resurface / report / weekly"
         default: report
 
 permissions:
@@ -25,18 +26,21 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then t="${{ inputs.task }}"
           elif [ "${{ github.event.schedule }}" = "7 4 * * *" ]; then t=resurface
+          elif [ "${{ github.event.schedule }}" = "13 0 * * 0" ]; then t=weekly
           else t=viral; fi
           echo "task=$t" >> "$GITHUB_OUTPUT"
       - name: Run
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-        run: python3 autopilot/threads_bot.py ${{ steps.pick.outputs.task }}
+        run: |
+          if [ "${{ steps.pick.outputs.task }}" = "weekly" ]; then python3 autopilot/weekly_report.py
+          else python3 autopilot/threads_bot.py ${{ steps.pick.outputs.task }}; fi
       - name: Save state
         if: steps.pick.outputs.task != 'report'
         run: |
           git config user.name "tsou-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add autopilot/state.json
+          git add autopilot/state.json reports 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "autopilot state $(date -u +%F)"
             git pull --rebase && git push

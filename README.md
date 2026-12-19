@@ -13,3 +13,4 @@ To stop auto-posting: Actions → Post Threads carousel → ⋯ → Disable work
 - 每天 12:07：轉發一篇 3–30 天前互動率最高、還沒轉過的貼文
 - 規則與文案在 `autopilot/config.json`；`dry_run: true` 時只列出會做什麼
 - 停用：Actions → Threads autopilot → ⋯ → Disable workflow
+- 每週日 08:13：脆週報寫到 `reports/threads-YYYY-MM-DD.md`（09:23 Claude 會整理成 Notion 週報）
