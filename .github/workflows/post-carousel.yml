@@ -1,0 +1,39 @@
+name: Post Threads carousel
+
+on:
+  schedule:
+    - cron: "30 12 * * *"   # 20:30 Asia/Taipei
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build containers only, do not publish (1 = yes)"
+        default: "1"
+      post_date:
+        description: "Queue date YYYY-MM-DD (blank = today in Taipei)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: post-carousel
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '0' }}
+          POST_DATE: ${{ inputs.post_date }}
+        run: python3 scripts/post_carousel.py
+      - name: Save posted marker
+        run: |
+          if [ -n "$(git status --porcelain posted)" ]; then
+            git config user.name "tsou-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add posted
+            git commit -m "Posted $(ls -t posted | head -1)"
+            git push
+          fi
