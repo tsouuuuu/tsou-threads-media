@@ -38,7 +38,7 @@ def wait(cid):
 folders = sorted(d for d in (root / "queue").glob(f"{date}*") if d.is_dir())
 if not folders:
     print(f"{date}: nothing queued"); sys.exit(0)
-sha = os.environ.get("GITHUB_SHA", "main")
+sha = os.environ.get("QUEUE_SHA") or os.environ.get("GITHUB_SHA", "main")
 failed = False
 for qdir in folders:
     marker = root / "posted" / f"{qdir.name}.json"
