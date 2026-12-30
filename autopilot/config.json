@@ -1,5 +1,5 @@
 {
-  "dry_run": true,
+  "dry_run": false,
   "viral": {
     "_說明": "貼文發出後 N 小時內，觀看數超過『近期中位數 × 倍數』且超過最低門檻，就判定為飄出去，自動補一則轉換留言",
     "check_within_hours": 72,
