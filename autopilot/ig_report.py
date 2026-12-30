@@ -14,7 +14,8 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORTS = os.path.join(ROOT, "reports")
 TPE = timezone(timedelta(hours=8))
-BASES = ["https://graph.instagram.com/v21.0", "https://graph.facebook.com/v21.0"]
+BASES = ["https://graph.facebook.com/v23.0"]
+IG_ID = os.environ.get("IG_USER_ID", "17841413955821284")  # tsouuuuu_tsou（經由 Tsou. 粉專）
 BASE = None
 
 
@@ -49,7 +50,7 @@ def media_insights(mid, mtype):
 
 
 def main():
-    me = get("me", {"fields": "id,username,followers_count,media_count"})
+    me = get(IG_ID, {"fields": "id,username,followers_count,media_count"})
     if len(sys.argv) > 1 and sys.argv[1] == "test":
         print(f"IG 鑰匙可以用 ✅ 帳號 {me.get('username')}｜粉絲 {me.get('followers_count')}｜貼文 {me.get('media_count')}")
         return
