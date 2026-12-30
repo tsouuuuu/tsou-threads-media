@@ -72,6 +72,10 @@ def main():
     L += ["", "## 互動率最高 Top 3（大家真的有感的）"]
     for p in sorted([p for p in posts if p["m"].get("views", 0) >= 300], key=lambda p: p["er"], reverse=True)[:3]:
         L.append(f"- {p['er']:.1%}｜{tb.short(p.get('text'), 40)}｜{p.get('permalink', '')}")
+    L += ["", "## 本週各主題表現", ""]
+    L += tb.topic_table([(tb.topic_of(p.get("text")), p["m"].get("views", 0), p["er"],
+                          tb.short(p.get("text"), 20).replace("|", "／"), p.get("permalink", ""))
+                         for p in posts])
     L += ["", "## 全部貼文", "", "| 發文時間 | 觀看 | 互動 | 互動率 | 內容 |", "|---|---|---|---|---|"]
     for p in sorted(posts, key=lambda p: p["timestamp"]):
         t = tb.parse_ts(p["timestamp"]).astimezone(TPE).strftime("%m/%d %H:%M")

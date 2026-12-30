@@ -278,8 +278,43 @@ def run_harvest(cfg, state):
     write_library_readme(lib, hc)
 
 
+# ---------- 主題標記 ----------
+def topic_of(text, cfg=None):
+    """依 config.json 的 topics 規則（由上往下，先符合先用）判斷貼文主題。
+    只看開頭 head_chars 個字（鉤子決定主題），避免文末的導購連結把每篇都算成推廣。"""
+    cfg = cfg or load_json(CONFIG_PATH, {})
+    tc = cfg.get("topics", {})
+    low = (text or "")[: tc.get("head_chars", 80)].lower()
+    for r in tc.get("rules", []):
+        if any(k.lower() in low for k in r["keywords"]):
+            return r["name"]
+    return tc.get("fallback", "其他")
+
+
+def topic_table(items, min_posts=1):
+    """items: [(topic, views, er, 標題, 連結)] → markdown 表格（依中位觀看排序）"""
+    groups = {}
+    for t, v, er, title, link in items:
+        groups.setdefault(t, []).append((v, er, title, link))
+    rows = []
+    for t, g in groups.items():
+        if len(g) < min_posts:
+            continue
+        best = max(g, key=lambda x: x[0])
+        rows.append((statistics.median([x[0] for x in g]), t, len(g),
+                     sum(x[1] for x in g) / len(g), best))
+    rows.sort(reverse=True)
+    out = ["| 主題 | 篇數 | 中位觀看 | 平均互動率 | 觀看最高的一篇 |", "|---|---:|---:|---:|---|"]
+    for med, t, n, er, best in rows:
+        out.append(f"| {t} | {n} | {med:,.0f} | {er:.1%} | [{best[2]}]({best[3]})（{best[0]:,}） |")
+    return out
+
+
 def write_library_readme(lib, hc):
     """產生 library/README.md：成效排行 + 可再行銷清單（在 GitHub 上直接看）"""
+    cfg = load_json(CONFIG_PATH, {})
+    for r in lib.values():  # topic_manual 是手動指定，優先於關鍵字判斷
+        r["topic"] = r.get("topic_manual") or topic_of(r["text"], cfg)
     rows = sorted(lib.items(), key=lambda kv: kv[1]["date"], reverse=True)
     today = datetime.now(TPE).date()
     reuse_days = hc.get("reuse_after_days", 10)
@@ -291,19 +326,27 @@ def write_library_readme(lib, hc):
     def line(r):
         first = (r["text"].splitlines() or [""])[0][:30].replace("|", "／")
         files = "、".join(f"[{i+1}]({f})" for i, f in enumerate(r["files"]) if f.startswith("media/")) or "－"
-        return f"| {r['date']} | {r['views']:,} | {r['er']:.1%} | [{first or '（無文字）'}]({r['permalink']}) | {files} |"
+        return f"| {r['date']} | {r['topic']} | {r['views']:,} | {r['er']:.1%} | [{first or '（無文字）'}]({r['permalink']}) | {files} |"
 
     cands = [r for _, r in rows
              if not r.get("reused")
              and (today - datetime.strptime(r["date"], "%Y-%m-%d").date()).days >= reuse_days
              and (r["views"] >= cut or r["er"] >= er_cut)]
     cands.sort(key=lambda r: r["views"], reverse=True)
-    head = "| 發文日 | 觀看 | 互動率 | 貼文 | 素材 |\n|---|---:|---:|---|---|"
+    head = "| 發文日 | 主題 | 觀看 | 互動率 | 貼文 | 素材 |\n|---|---|---:|---:|---|---|"
+    titled = [(r["topic"], r["views"], r["er"],
+               (r["text"].splitlines() or [""])[0][:20].replace("|", "／") or "（無文字）", r["permalink"])
+              for _, r in rows]
     out = [
         "# 爆款素材庫",
         "",
         f"每天自動更新。貼文發出滿 {hc.get('snapshot_after_days', 3)} 天會記錄成效、備份圖片／影片。",
         "",
+        "## 哪個主題最受歡迎",
+        "",
+        "主題是依 `autopilot/config.json` 的 topics 關鍵字自動判斷；判斷錯的話，在 posts.json 那篇加上 `\"topic_manual\": \"主題名\"` 就會改用你指定的。",
+        "",
+        *topic_table(titled), "",
         f"## 可以再行銷（發文滿 {reuse_days} 天、觀看或互動率在前 20%、還沒重寫過）",
         "",
         head, *(line(r) for r in cands[:15]), "",
