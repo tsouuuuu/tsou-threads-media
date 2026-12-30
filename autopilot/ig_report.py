@@ -21,7 +21,7 @@ BASE = None
 
 def get(path, params=None):
     global BASE
-    tok = os.environ.get("IG_TOKEN")
+    tok = "".join((os.environ.get("IG_TOKEN") or "").split())
     if not tok:
         sys.exit("缺少 IG_TOKEN")
     params = dict(params or {}, access_token=tok)
