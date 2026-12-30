@@ -34,11 +34,16 @@ jobs:
       - name: Run
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
-          if [ "${{ steps.pick.outputs.task }}" = "weekly" ]; then python3 autopilot/weekly_report.py
-          else python3 autopilot/threads_bot.py ${{ steps.pick.outputs.task }}; fi
+          t="${{ steps.pick.outputs.task }}"
+          if [ "$t" = "weekly" ]; then
+            python3 autopilot/weekly_report.py
+            if [ -n "$IG_TOKEN" ]; then python3 autopilot/ig_report.py || echo "IG 週報失敗（不影響脆週報）"; fi
+          elif [ "$t" = "igtest" ]; then python3 autopilot/ig_report.py test
+          else python3 autopilot/threads_bot.py "$t"; fi
       - name: Save state
-        if: steps.pick.outputs.task != 'report'
+        if: steps.pick.outputs.task != 'report' && steps.pick.outputs.task != 'igtest'
         run: |
           git config user.name "tsou-bot"
           git config user.email "actions@users.noreply.github.com"
