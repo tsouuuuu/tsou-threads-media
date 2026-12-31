@@ -10,6 +10,28 @@
     "rules": [
       {
         "keywords": [
+          "雪山",
+          "滑雪",
+          "雪季",
+          "雪場",
+          "Falls Creek",
+          "Perisher",
+          "Hotham"
+        ],
+        "reply_text": "很多人問怎麼登記，教學整理好了，免費看 🏂 https://tsou.pages.dev/a/ski-resort-eoi/?utm_source=threads&utm_medium=pinned&utm_campaign=auto-ski-eoi\n想知道更多夢幻工作、全澳哪裡在缺人，都在澳打指南針的產季地圖裡 🧭"
+      },
+      {
+        "keywords": [
+          "二簽新制",
+          "三簽新制",
+          "二簽舊制",
+          "120 天",
+          "120天"
+        ],
+        "reply_text": "二簽舊制 2/28 截止 ✈️ 適用舊制還是新制、現在要先做什麼，都整理在這篇，免費看 👉 https://tsou.pages.dev/a/second-visa-reform/?utm_source=threads&utm_medium=pinned&utm_campaign=auto-second-visa"
+      },
+      {
+        "keywords": [
           "公司：",
           "招聘",
           "時薪",
@@ -18,7 +40,7 @@
           "工廠",
           "工作"
         ],
-        "reply_text": "這篇飄出去了，謝謝大家🥹 補充一下：我把澳洲各地的產季、雇主網站都整理成一張地圖，倒數工具免登入就能用👉 https://tsou.pages.dev/"
+        "reply_text": "這篇飄出去了，謝謝大家🥹 補充一下：我把澳洲各地的產季、雇主網站都整理成一張地圖，倒數工具免登入就能用👉 https://tsou.pages.dev/?utm_source=threads&utm_medium=pinned&utm_campaign=auto-season-map#season"
       },
       {
         "keywords": [
@@ -26,7 +48,7 @@
           "打工度假",
           "澳打"
         ],
-        "reply_text": "謝謝大家幫忙轉🥹 剛到或準備去澳洲的話，我把找工作、集簽、生活要知道的事都整理在這裡，倒數工具免登入就能用👉 https://tsou.pages.dev/"
+        "reply_text": "謝謝大家幫忙轉🥹 剛到或準備去澳洲的話，我把找工作、集簽、生活要知道的事都整理在這裡，倒數工具免登入就能用👉 https://tsou.pages.dev/?utm_source=threads&utm_medium=pinned&utm_campaign=auto-home"
       }
     ]
   },
