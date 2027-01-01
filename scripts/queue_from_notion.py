@@ -4,7 +4,8 @@ Reads the 💰澳打銷售內容日曆 database with the NOTION_TOKEN integratio
 Picks rows dated today (Asia/Taipei), 平台 contains Threads, 形式 contains 輪播,
 狀態 = 已排程, 主題 not starting with 里程碑｜. Takes the earliest-created row,
 downloads the newest .zip in its page body, and writes queue/<date>/ with
-01.png… + caption.txt + meta.json. Does nothing if today's folder or posted file
+01.png… + caption.txt + meta.json, plus reply.txt (first comment) when the page has a
+「Threads 第一則留言」 section. Does nothing if today's folder or posted file
 already exists, so it is safe next to the Claude backup task.
 Exit code is always 0 so a Notion problem never blocks posting an already-queued folder.
 """
@@ -66,10 +67,15 @@ def main():
     page, title = rows[0]
 
     # newest .zip file block in the page body (top level)
-    zips, cursor = [], None
+    zips, cursor, reply, in_reply = [], None, "", False
     while True:
         r = api(f"blocks/{page['id']}/children?page_size=100" + (f"&start_cursor={cursor}" if cursor else ""))
         for b in r["results"]:
+            words = "".join(x.get("plain_text", "") for x in b.get(b["type"], {}).get("rich_text", []))
+            if b["type"].startswith("heading_"):
+                in_reply = "第一則留言" in words
+            elif in_reply and not reply and b["type"] in ("code", "paragraph") and words.strip():
+                reply = words.strip()
             if b["type"] in ("file", "pdf"):
                 f = b[b["type"]]
                 url = f.get("file", {}).get("url") or f.get("external", {}).get("url", "")
@@ -97,6 +103,8 @@ def main():
     caption = z.read(capn[0]).decode("utf-8").strip()
     if "【補" in caption or not caption:
         log(f"{title}: caption has 【補：】 or is empty"); return
+    if len(caption) > 500 or len(reply) > 500:
+        log(f"{title}: over 500 characters (caption {len(caption)}, comment {len(reply)})"); return
 
     # duplicate check against posts from the last 30 days
     cutoff = (dt.date.fromisoformat(date) - dt.timedelta(days=30)).isoformat()
@@ -113,6 +121,8 @@ def main():
         ext = n.rsplit(".", 1)[-1].lower().replace("jpeg", "jpg")
         (qdir / f"{i:02d}.{ext}").write_bytes(z.read(n))
     (qdir / "caption.txt").write_text(caption + "\n", encoding="utf-8")
+    if reply:
+        (qdir / "reply.txt").write_text(reply + "\n", encoding="utf-8")
     (qdir / "meta.json").write_text(json.dumps(
         {"notion_url": f"https://app.notion.com/p/{page['id'].replace('-', '')}", "topic": title},
         ensure_ascii=False), encoding="utf-8")
