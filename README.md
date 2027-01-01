@@ -2,8 +2,10 @@
 
 Public image host and posting queue for TSOU Threads carousels.
 
-- `queue/YYYY-MM-DD/` — approved cards (`01.png`…) and `caption.txt`, added after review in Notion (status 已排程).
-- Every day at 20:30 (Asia/Taipei) the **Post Threads carousel** workflow publishes that day's folder and writes `posted/YYYY-MM-DD.json`.
+- `queue/YYYY-MM-DD/` — approved cards (`01.png`…) and `caption.txt`, added after review in Notion (status 已排程). Optional `reply.txt` = first comment, published right after the post.
+- Every day at 20:30 and 21:00 (Asia/Taipei) the **Post Threads carousel** workflow publishes that day's folder and writes `posted/YYYY-MM-DD.json`. The second run only fills in what the first one missed.
+- Automatic runs outside 20:00–23:00 publish nothing (GitHub's own schedule often starts hours late). To publish at another time, run the workflow by hand with `post_date` filled in and `dry_run` = 0.
+- `caption.txt` and `reply.txt` over 500 characters are refused, and the run turns red.
 - The Threads token lives only in the repository secret `THREADS_TOKEN`.
 
 To stop auto-posting: Actions → Post Threads carousel → ⋯ → Disable workflow.

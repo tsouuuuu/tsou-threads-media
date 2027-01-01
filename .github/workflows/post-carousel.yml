@@ -2,7 +2,7 @@ name: Post Threads carousel
 
 on:
   schedule:
-    - cron: "30 12 * * *"   # 20:30 Asia/Taipei
+    - cron: "30 12 * * *"   # 20:30 Asia/Taipei (often starts hours late; the script only publishes 20:00-23:00)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || 'main' }}   # newest main, so a waiting run sees what was already posted
       - name: Choose mode
         id: mode
         run: |
@@ -52,17 +54,16 @@ jobs:
             git add queue
             git commit -m "Queue from Notion $(TZ=Asia/Taipei date +%F)"
             git push
-            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             sleep 30   # let raw.githubusercontent.com serve the new images
           fi
       - name: Publish
         env:
-          QUEUE_SHA: ${{ steps.notion.outputs.sha }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           DRY_RUN: ${{ steps.mode.outputs.dry }}
           POST_DATE: ${{ steps.mode.outputs.date }}
         run: |
           set -o pipefail
+          export QUEUE_SHA="$(git rev-parse HEAD)"
           python3 scripts/post_carousel.py 2>&1 | tee run.log
       - name: Save result
         if: always()
@@ -76,5 +77,9 @@ jobs:
           git add posted 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Workflow result $(date -u +%F)"
-            git push
+            for i in 1 2 3 4 5; do   # autopilot may push at the same time; losing this commit could cause a double post
+              git pull --rebase && git push && exit 0
+              sleep 5
+            done
+            exit 1
           fi
