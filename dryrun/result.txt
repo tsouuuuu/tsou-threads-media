@@ -1,5 +1,9 @@
-2026-12-19T01:46:16Z
-0000-dryrun-a: container ok (1 images)
-DRY_RUN: not publishing
-0000-dryrun-b: container ok (0 images)
+2027-01-01T14:17:42Z
+item ok 01.png
+item ok 02.png
+item ok 03.png
+item ok 04.png
+item ok 05.png
+2027-01-03: container ok (5 images, caption 367, comment 156)
+2027-01-03: would add first comment
 DRY_RUN: not publishing
