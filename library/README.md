@@ -9,10 +9,10 @@
 | 主題 | 篇數 | 中位觀看 | 平均互動率 | 觀看最高的一篇 |
 |---|---:|---:|---:|---|
 | 澳打經驗分享 | 7 | 2,930 | 2.7% | [澳打第一站，我選了布里斯本](https://www.threads.com/@tsouuuuu_tsou/post/Dg41B-hDIl_)（18,801） |
-| 澳洲生活情報 | 19 | 2,716 | 1.2% | [在澳洲的各位！](https://www.threads.com/@tsouuuuu_tsou/post/DhIandhkZTO)（26,414） |
-| 澳洲職缺 | 14 | 2,543 | 1.4% | [要一起去看海嗎？](https://www.threads.com/@tsouuuuu_tsou/post/Dg7jlR0DVfM)（20,455） |
-| 澳打指南針推廣 | 6 | 976 | 1.4% | [【澳打指南針資料更新】](https://www.threads.com/@tsouuuuu_tsou/post/DhPPscxjbEF)（5,462） |
-| 日常／觀點 | 2 | 971 | 1.9% | [學過自潛也學過水肺](https://www.threads.com/@tsouuuuu_tsou/post/DhKtjUKkbol)（1,170） |
+| 澳洲生活情報 | 22 | 2,606 | 1.3% | [在澳洲的各位！](https://www.threads.com/@tsouuuuu_tsou/post/DhIandhkZTO)（26,414） |
+| 澳洲職缺 | 19 | 2,080 | 1.7% | [要一起去看海嗎？](https://www.threads.com/@tsouuuuu_tsou/post/Dg7jlR0DVfM)（20,455） |
+| 日常／觀點 | 4 | 796 | 1.2% | [學過自潛也學過水肺](https://www.threads.com/@tsouuuuu_tsou/post/DhKtjUKkbol)（1,170） |
+| 澳打指南針推廣 | 8 | 691 | 2.3% | [【澳打指南針資料更新】](https://www.threads.com/@tsouuuuu_tsou/post/DhPPscxjbEF)（5,462） |
 
 ## 可以再行銷（發文滿 10 天、觀看或互動率在前 20%、還沒重寫過）
 
@@ -26,10 +26,10 @@
 | 2026-12-18 | 澳洲職缺 | 9,974 | 1.9% | [🥜 不用採水果，去澳洲做夏威夷豆品質檢測！](https://www.threads.com/@tsouuuuu_tsou/post/DhFs2EHET39) | － |
 | 2026-12-18 | 澳洲生活情報 | 9,575 | 0.5% | [澳洲的朋友注意！！🇦🇺✈️](https://www.threads.com/@tsouuuuu_tsou/post/DhF3u4DEay9) | － |
 | 2026-12-13 | 澳洲生活情報 | 7,618 | 1.1% | [澳洲真的很會製造生活中的小驚喜😂](https://www.threads.com/@tsouuuuu_tsou/post/Dg4sNVikfZK) | － |
+| 2026-12-13 | 澳洲職缺 | 6,550 | 1.5% | [應該沒有人想跟🐝當朋友](https://www.threads.com/@tsouuuuu_tsou/post/Dg4sgVekVCM) | － |
+| 2026-12-23 | 澳打經驗分享 | 5,974 | 3.0% | [剛到澳洲時，我找工作只會搜 casual。](https://www.threads.com/@tsouuuuu_tsou/post/DhRVOp6GRm_) | [1](media/2026-12-23_17984405283172129/01.jpg)、[2](media/2026-12-23_17984405283172129/02.jpg)、[3](media/2026-12-23_17984405283172129/03.jpg)、[4](media/2026-12-23_17984405283172129/04.jpg)、[5](media/2026-12-23_17984405283172129/05.jpg) |
 | 2026-12-15 | 澳打經驗分享 | 5,162 | 4.5% | [剛到澳洲，不知道怎麼搜尋工作？](https://www.threads.com/@tsouuuuu_tsou/post/Dg9-ndwky1H) | [1](media/2026-12-15_18086424734722200/01.jpg)、[2](media/2026-12-15_18086424734722200/02.jpg)、[3](media/2026-12-15_18086424734722200/03.jpg)、[4](media/2026-12-15_18086424734722200/04.jpg)、[5](media/2026-12-15_18086424734722200/05.jpg) |
-| 2026-12-22 | 澳洲生活情報 | 3,047 | 2.3% | [墨爾本的背包客！明天免費吃冰淇淋啦！🍦🇦🇺](https://www.threads.com/@tsouuuuu_tsou/post/DhQUFdBDVm_) | － |
 | 2026-12-18 | 澳打經驗分享 | 2,930 | 3.4% | [找到工作之前，每天看著存款變少。](https://www.threads.com/@tsouuuuu_tsou/post/DhFtDcngszC) | [1](media/2026-12-18_18121160324026281/01.jpg)、[2](media/2026-12-18_18121160324026281/02.jpg)、[3](media/2026-12-18_18121160324026281/03.jpg)、[4](media/2026-12-18_18121160324026281/04.jpg)、[5](media/2026-12-18_18121160324026281/05.jpg) |
-| 2026-12-14 | 澳洲生活情報 | 1,944 | 2.8% | [快傳給住在布里斯本的朋友！](https://www.threads.com/@tsouuuuu_tsou/post/Dg6jPnmkUEI) | － |
 | 2026-12-14 | 澳打經驗分享 | 1,676 | 3.2% | [在澳洲打工，被欠薪、沒存 Super，很多人選擇算了。](https://www.threads.com/@tsouuuuu_tsou/post/Dg7Z6fRD7a9) | [1](media/2026-12-14_18138747664773779/01.jpg)、[2](media/2026-12-14_18138747664773779/02.jpg)、[3](media/2026-12-14_18138747664773779/03.jpg)、[4](media/2026-12-14_18138747664773779/04.jpg)、[5](media/2026-12-14_18138747664773779/05.jpg) |
 | 2026-12-20 | 日常／觀點 | 1,170 | 2.9% | [學過自潛也學過水肺](https://www.threads.com/@tsouuuuu_tsou/post/DhKtjUKkbol) | － |
 | 2026-12-19 | 澳洲職缺 | 877 | 3.0% | [澳洲打工度假竟然還可以去豪華觀光列車工作！](https://www.threads.com/@tsouuuuu_tsou/post/DhIkTsXESYl) | － |
@@ -40,6 +40,18 @@
 
 | 發文日 | 主題 | 觀看 | 互動率 | 貼文 | 素材 |
 |---|---|---:|---:|---|---|
+| 2026-12-29 | 澳洲職缺 | 372 | 1.3% | [伯斯肉廠徵人！時薪A$33.05，立即開工！🇦🇺](https://www.threads.com/@tsouuuuu_tsou/post/DhiPxF0ETMV) | － |
+| 2026-12-29 | 澳洲職缺 | 17,882 | 3.7% | [澳洲打工度假還可以去照顧被救援的動物！🐮](https://www.threads.com/@tsouuuuu_tsou/post/DhiPs0PkVAe) | － |
+| 2026-12-29 | 澳洲職缺 | 388 | 2.3% | [澳洲居然有工作會幫你出機票，住宿一週最低只要25澳幣？！🏝️](https://www.threads.com/@tsouuuuu_tsou/post/DhiPjYrETZ0) | － |
+| 2026-12-29 | 澳洲職缺 | 1,004 | 4.2% | [▓▓▓▓](https://www.threads.com/@tsouuuuu_tsou/post/DhiPFvukbL4) | － |
+| 2026-12-29 | 日常／觀點 | 275 | 0.4% | [資訊網路都查得到，為什麼還要買？](https://www.threads.com/@tsouuuuu_tsou/post/DhiFR3Ilknd) | [1](media/2026-12-29_18118607690249825/01.jpg)、[2](media/2026-12-29_18118607690249825/02.jpg)、[3](media/2026-12-29_18118607690249825/03.jpg)、[4](media/2026-12-29_18118607690249825/04.jpg) |
+| 2026-12-29 | 澳洲職缺 | 2,080 | 1.4% | [澳洲穀物工作招聘進度｜12/29](https://www.threads.com/@tsouuuuu_tsou/post/DhhJOSbkVnF) | － |
+| 2026-12-29 | 澳洲生活情報 | 6,925 | 0.9% | [在澳洲醫療產業工作的朋友，明年可能要加薪了！](https://www.threads.com/@tsouuuuu_tsou/post/DhhJMWHkeHj) | － |
+| 2026-12-29 | 澳洲生活情報 | 182 | 2.2% | [在阿德雷德的背包客，又有免費活動可以參加啦！](https://www.threads.com/@tsouuuuu_tsou/post/DhhJHg6ka0Q) | － |
+| 2026-12-29 | 日常／觀點 | 820 | 0.7% | [台灣人第一次申請澳洲打工度假，也需要抽籤嗎？](https://www.threads.com/@tsouuuuu_tsou/post/DhhJBuxEaT_) | － |
+| 2026-12-29 | 澳打指南針推廣 | 212 | 2.8% | [準備集二簽、三簽，但不知道什麼月份該去哪裡找工作？](https://www.threads.com/@tsouuuuu_tsou/post/DhhJAc0ETZg) | － |
+| 2026-12-29 | 澳洲生活情報 | 1,059 | 2.9% | [2027年要申請澳洲二三簽的朋友，這幾件事情一定要知道！🇦🇺](https://www.threads.com/@tsouuuuu_tsou/post/DhhI_DwEX_6) | － |
+| 2026-12-29 | 澳打指南針推廣 | 81 | 7.4% | [休息了四天！我回來了😸](https://www.threads.com/@tsouuuuu_tsou/post/DhgzVCPDfkw) | － |
 | 2026-12-24 | 澳洲生活情報 | 10,588 | 0.1% | [今年聖誕在澳洲的人先看一下~](https://www.threads.com/@tsouuuuu_tsou/post/DhVSYOdk0KZ) | － |
 | 2026-12-23 | 澳打經驗分享 | 5,974 | 3.0% | [剛到澳洲時，我找工作只會搜 casual。](https://www.threads.com/@tsouuuuu_tsou/post/DhRVOp6GRm_) | [1](media/2026-12-23_17984405283172129/01.jpg)、[2](media/2026-12-23_17984405283172129/02.jpg)、[3](media/2026-12-23_17984405283172129/03.jpg)、[4](media/2026-12-23_17984405283172129/04.jpg)、[5](media/2026-12-23_17984405283172129/05.jpg) |
 | 2026-12-22 | 澳洲生活情報 | 3,047 | 2.3% | [墨爾本的背包客！明天免費吃冰淇淋啦！🍦🇦🇺](https://www.threads.com/@tsouuuuu_tsou/post/DhQUFdBDVm_) | － |
